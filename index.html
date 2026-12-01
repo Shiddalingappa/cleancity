@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CleanCity | Better City. Better Life.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <section id="loginPage" class="login-page">
+    <div class="login-top"><div class="brand"><div class="brand-icon">🌿</div><div><h1>CleanCity</h1><small>Better city. Better life.</small></div></div><div class="login-top-actions"><div class="login-tag">A CLEANER TOMORROW</div><button class="menu-trigger login-menu-trigger" id="helpMenuTrigger" onclick="toggleHelpMenu()" aria-label="Open information menu" title="Information and support">⋮</button></div></div>
+    <div class="login-intro"><p class="eyebrow">WELCOME TO YOUR CLEAN CITY</p><h2>Small actions.<br><span>Big difference.</span></h2><p>Choose your portal to continue.</p></div>
+    <div class="portal-grid">
+      <article class="portal citizen-portal"><div class="portal-art">🏡<span>🌳</span><span>♻️</span></div><div class="portal-content"><span class="portal-label">COMMUNITY</span><h3>Citizen Portal</h3><p>Report cleanliness issues, track progress and earn eco-points.</p><button class="primary" onclick="showLogin('citizen')">Citizen Login <span>→</span></button></div></article>
+      <article class="portal worker-portal"><div class="portal-art">🚛<span>🧹</span><span>♻️</span></div><div class="portal-content"><span class="portal-label">CITY OPERATIONS</span><h3>BBMP Worker Portal</h3><p>View assigned reports, clean locations and upload completion proof.</p><button class="primary dark-primary" onclick="showLogin('worker')">Worker Login <span>→</span></button></div></article>
+    </div>
+    <div class="login-panel" id="loginPanel" hidden>
+      <button class="back-link" onclick="backToPortals()">← Back to portals</button>
+      <h2 id="loginHeading">Citizen Login</h2><p id="loginDescription">Enter your name and mobile number to continue.</p>
+      <form id="loginForm">
+        <label for="loginName">Full name</label><input id="loginName" autocomplete="name" placeholder="Enter your name" required>
+        <div id="citizenLoginFields"><label for="loginMobile">Mobile number</label><input id="loginMobile" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" required></div>
+        <div id="workerLoginFields" hidden><label for="loginWorkerId">Worker ID</label><input id="loginWorkerId" placeholder="Enter your assigned Worker ID" required><label for="loginZone">Assigned zone (optional)</label><input id="loginZone" placeholder="e.g. Arsikere Ward 4"></div>
+        <button class="primary full" type="submit">Continue <span>→</span></button>
+      </form>
+      <p class="demo-note">Demo project: login details are stored only in this browser.</p>
+    </div>
+  </section>
+
+  <section id="mainApp" hidden>
+    <header class="app-header"><div class="brand"><div class="brand-icon">🌿</div><div><h1>CleanCity</h1><small>Better city. Better life.</small></div></div><div class="user-chip"><span id="userAvatar">👤</span><div><strong id="userDisplay">User</strong><small id="roleDisplay">Citizen</small></div><button class="logout" onclick="logout()" title="Logout">↪</button></div></header>
+    <main>
+      <div id="citizenApp" hidden>
+        <nav class="bottom-nav" id="citizenNav"><button class="nav-item selected" onclick="navigate('home')"><span>⌂</span><small>Home</small></button><button class="nav-item" onclick="navigate('report')"><span>＋</span><small>Report</small></button><button class="nav-item" onclick="navigate('map')"><span>⌖</span><small>Map</small></button><button class="nav-item" onclick="navigate('rewards')"><span>♛</span><small>Rewards</small></button><button class="nav-item" onclick="navigate('community')"><span>♡</span><small>Community</small></button></nav>
+        <section class="page active" id="homePage"><div class="welcome"><p class="eyebrow" id="greeting">GOOD DAY 🌱</p><h2>Hi, <span id="citizenName">Citizen</span>!<br>Let's make our city <span>shine.</span></h2><p>Every report brings us one step closer to a cleaner neighbourhood.</p></div><div class="score-card"><div class="score-top"><div><small>YOUR ECO POINTS</small><h2><span id="points">0</span> <em>pts</em></h2><p id="levelName">Eco Explorer</p></div><div class="score-circle"><span>🌱</span><small id="level">LEVEL 1</small></div></div><div class="progress-label"><span>Next reward</span><span id="progressText">0 / 250</span></div><div class="progress"><div id="progressFill" class="progress-fill"></div></div><small id="progressBottom" class="progress-bottom">Keep reporting to earn rewards!</small></div><div class="stats"><div class="stat-card"><span class="stat-icon green">📢</span><h3 id="reportsCount">0</h3><p>Reports made</p></div><div class="stat-card"><span class="stat-icon blue">✅</span><h3 id="resolvedCount">0</h3><p>Resolved</p></div><div class="stat-card"><span class="stat-icon orange">🌍</span><h3 id="ecoCount">0</h3><p>Eco actions</p></div></div><div class="section"><div class="section-heading"><h3>Make a difference</h3></div><div class="action-grid"><button class="action-card report-action" onclick="navigate('report')"><span class="action-icon">📸</span><h4>Report an issue</h4><p>Spot it. Report it.</p></button><button class="action-card map-action" onclick="navigate('map')"><span class="action-icon">🗺️</span><h4>Explore the map</h4><p>See local reports</p></button></div></div><div class="section"><div class="section-heading"><h3>Your recent reports</h3><button class="text-button" onclick="navigate('community')">View all →</button></div><div id="homeRecent"></div></div><div class="motivation"><span>🌳</span><div><strong>One clean street at a time</strong><p>Your action inspires your neighbourhood. Keep going!</p></div></div></section>
+        <section class="page" id="reportPage"><div class="page-heading"><p class="eyebrow">MAKE A DIFFERENCE</p><h2>Report an <span>issue.</span></h2><p>Help us identify places that need cleaning.</p></div><form class="form-card" id="reportForm"><label for="issueType">Type of issue</label><select id="issueType" required><option>Plastic pollution</option><option>Garbage dump</option><option>Overflowing bin</option><option>Street litter</option><option>Drain blockage</option><option>Illegal dumping</option><option>Other</option></select><label for="issueLocation">Location</label><input id="issueLocation" placeholder="Type area, street or landmark" autocomplete="off" required><div id="locationSuggestions" class="location-suggestions" aria-live="polite"></div><button type="button" class="locate-btn" onclick="getReportLocation()">📍 Use my GPS location</button><p id="locationStatus" class="location-status"></p><label for="issueDescription">Description</label><textarea id="issueDescription" rows="4" placeholder="Describe the problem..." required></textarea><label for="issuePhoto">Photo (optional)</label><input id="issuePhoto" type="file" accept="image/*" capture="environment" onchange="previewPhoto()"><div id="photoPreview"></div><button class="primary full" type="submit">Submit Report 🚀</button></form><div class="tip-card">💡 <strong>Tip:</strong> A clear photo and accurate location help workers find and resolve the issue faster.</div></section>
+        <section class="page" id="mapPage"><div class="page-heading"><p class="eyebrow">YOUR NEIGHBOURHOOD</p><h2>Explore <span>the map.</span></h2><p>See reported cleanliness issues around you.</p></div><div class="map-info"><div><strong>📍 Community reports</strong><p>Markers show reports with GPS coordinates.</p></div><button class="locate-btn" onclick="locateMe()">Find me</button></div><div id="realMap"></div><div class="map-legend"><span>🔴 Pending</span><span>🔵 In progress</span><span>🟢 Resolved</span></div><div class="tip-card">Reports without GPS coordinates won't appear as markers. Add location manually to your report.</div></section>
+        <section class="page" id="rewardsPage"><div class="page-heading"><p class="eyebrow">KEEP MAKING AN IMPACT</p><h2>Your eco <span>rewards.</span></h2><p>Earn points for every report you submit.</p></div><div class="reward-big"><span>🏆</span><p>YOUR TOTAL POINTS</p><h2 id="rewardPoints">0</h2><small>Keep helping your city become cleaner!</small></div><h3 class="subheading">Achievement badges</h3><div class="badges-grid" id="badgesGrid"></div><div class="tip-card">🌟 Every new report earns 20 eco-points in this demo.</div></section>
+        <section class="page" id="communityPage"><div class="page-heading"><p class="eyebrow">TOGETHER WE CAN</p><h2>Community <span>feed.</span></h2><p>Track reports from your neighbourhood.</p></div><div class="community-tools"><button class="text-button" onclick="refreshReportsFromCloud()">↻ Refresh</button><span id="feedCount"></span></div><div id="feedContainer"></div></section>
+      </div>
+      <div id="workerApp" hidden><section class="worker-page"><div class="page-heading"><p class="eyebrow">BBMP OPERATIONS</p><h2>Worker <span>dashboard.</span></h2><p id="workerWelcome">Welcome. Here are the community reports.</p></div><div class="worker-header"><h3>Assigned area</h3><p id="workerZoneDisplay">Zone not specified</p></div><div class="worker-stats"><div><strong id="pendingWorker">0</strong><small>Pending</small></div><div><strong id="progressWorker">0</strong><small>In progress</small></div><div><strong id="resolvedWorker">0</strong><small>Resolved</small></div></div><div class="worker-map-panel"><div class="worker-map-heading"><div><h3>🗺️ Complaint Map</h3><p>Track complaints by their current status.</p></div><button class="locate-btn" onclick="refreshWorkerMap()">↻ Refresh map</button></div><div class="worker-map-filters"><button class="map-filter active" onclick="filterWorkerMap('All',this)">All</button><button class="map-filter" onclick="filterWorkerMap('Pending',this)">🔴 Pending</button><button class="map-filter" onclick="filterWorkerMap('In Progress',this)">🟠 In Progress</button><button class="map-filter" onclick="filterWorkerMap('Resolved',this)">🟢 Resolved</button></div><div id="workerMap"></div><div class="worker-map-legend"><span>🔴 Pending</span><span>🟠 In Progress</span><span>🟢 Resolved</span></div><small id="workerMapCount" class="worker-map-count">Map loading…</small></div><div class="worker-filter"><button class="filter-btn active" onclick="filterWorkerReports('All',this)">All</button><button class="filter-btn" onclick="filterWorkerReports('Pending',this)">Pending</button><button class="filter-btn" onclick="filterWorkerReports('In Progress',this)">In progress</button><button class="filter-btn" onclick="filterWorkerReports('Resolved',this)">Resolved</button></div><div id="workerReports"></div><button class="logout-worker" onclick="logout()">Log out</button></section></div>
+    </main>
+  </section>
+</div>
+<div id="helpMenu" class="help-menu" hidden>
+  <button onclick="openHelp('about')">🌿 About CleanCity</button>
+  <button onclick="openHelp('how')">📖 How it works</button>
+  <button onclick="openHelp('citizen')">🧑 Citizen guide</button>
+  <button onclick="openHelp('worker')">👷 Worker guide</button>
+  <button onclick="openHelp('points')">🏆 Points & rules</button>
+  <div class="help-menu-divider"></div>
+  <button onclick="openHelp('contact')">✉️ Contact the app manager</button>
+  <button onclick="openHelp('feedback')">💬 Feedback & suggestions</button>
+</div>
+<div id="helpModal" class="help-modal" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="help-backdrop" onclick="closeHelp()"></div>
+  <article class="help-dialog"><button class="help-close" onclick="closeHelp()" aria-label="Close">×</button><div id="helpContent"></div></article>
+</div>
+<div id="toast" class="toast"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
